@@ -78,11 +78,11 @@ export const api = {
   
   updateSaleStatus: (id, data) => request(`/sales/${id}`, { method: 'PATCH', body: data }),
   getSaleState: (id) => request(`/sales/${id}/state`),
-  startDelivery: (id) => request(`/sales/${id}/delivery`, { method: 'POST' }),
-  getDeliveryRoute: (id) => request(`/sales/${id}/delivery`),
-  getDeliveryProgress: (id) => request(`/sales/${id}/delivery/progress`),
-  updateDeliveryCustomer: (saleId, customerId, data) => request(`/sales/${saleId}/delivery/customers/${customerId}`, { method: 'PATCH', body: data }),
-  updateDeliveryRoute: (id, route) => request(`/sales/${id}/delivery`, { method: 'PATCH', body: { route } }),
+  startDelivery: (id) => request(`/sales/${id}/deliveries`, { method: 'POST' }),
+  getDeliveryRoute: (id) => request(`/sales/${id}/deliveries`),
+  getDeliveryProgress: (id) => request(`/sales/${id}/deliveries/progress`),
+  updateDeliveryCustomer: (saleId, customerId, data) => request(`/sales/${saleId}/deliveries/customers/${customerId}`, { method: 'PATCH', body: data }),
+  updateDeliveryRoute: (id, route) => request(`/sales/${id}/deliveries`, { method: 'PATCH', body: { route } }),
 
   getCustomerAnalytics: (id, params = '') => request(`/customers/${id}/analytics?${params}`),
   getProductAnalytics: (id, params = '') => request(`/products/${id}/analytics?${params}`),
